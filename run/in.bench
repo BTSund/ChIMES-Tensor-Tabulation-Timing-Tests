@@ -1,0 +1,32 @@
+# Speed benchmark for one Si potential (the variables are set by run_benchmark.slurm)
+#
+#   ${data}    216-atom cubic diamond Si cell (2.33 g/cm^3)
+#   ${rep}     the cell is repeated rep x rep x rep times (5 gives 27,000 atoms)
+#   ${units}, ${style}, ${coeff}    the potential
+#   ${time}    seconds of timed MD
+#
+# Atoms start at 600 K and run NVE: three untimed warm-up steps, then a timed run that stops after ${time} seconds.
+
+units        ${units}
+newton       on
+atom_style   atomic
+atom_modify  sort 0 0.0 map array
+boundary     p p p
+box          tilt large
+
+read_data    ${data}
+replicate    ${rep} ${rep} ${rep}
+
+pair_style   ${style}
+pair_coeff   ${coeff}
+
+velocity     all create 600.0 4928459 loop geom
+fix          1 all nve
+thermo       0
+
+# warm-up
+run          3
+
+# timed run (ends at the time limit)
+timer        timeout ${time} every 1
+run          100000

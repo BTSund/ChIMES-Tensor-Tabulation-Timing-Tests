@@ -1,0 +1,12 @@
+# Built by install.sh
+build/
+models/GAP-18/gp_iter6_sparse9k.xml.sparseX.GAP_2017_6_17_60_4_3_56_1651
+
+# Built by models/ChIMES-PW91/make_tables.sh
+models/ChIMES-PW91/O4_*/svd4x2/
+
+# Benchmark output
+run/logs/
+run/speeds.txt
+run/benchmark.*.out
+__pycache__/
